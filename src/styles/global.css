@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@import "./resumeThemes.css";
+
+:root {
+  color-scheme: light;
+  --paper-bg: #fbf8f3;
+  --paper-surface: #ffffff;
+  --paper-oat: #f4eee4;
+  --paper-border: #e6ddd0;
+  --ink-primary: #2b2623;
+  --ink-secondary: #6b625a;
+  --ink-muted: #9a8f85;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: #fbf8f3;
+  background-image: radial-gradient(#e3d9ca 0.9px, transparent 0.9px);
+  background-size: 16px 16px;
+  color: #2b2623;
+}
+
+.font-editorial {
+  font-family: 'Georgia', 'Charter', 'Cambria', 'Times New Roman', serif;
+}
+
+.paper-card {
+  background-color: #ffffff;
+  border: 1px solid #e6ddd0;
+  box-shadow: 0 2px 10px rgba(84, 66, 48, 0.045);
+}
+
+.paper-inset {
+  background-color: #f9f5ee;
+  border: 1px solid #e6ddd0;
+}
+
+/* Warm pastel stationery scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(145, 130, 114, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(145, 130, 114, 0.48);
+}
