@@ -9,8 +9,8 @@ import {
   FileText,
   Maximize2,
   Printer,
-  ShieldCheck,
   ShieldAlert,
+  ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 import type { JobPosting, ParsedExistingResume, TailoredResume } from '../types/resume';
@@ -73,16 +73,25 @@ export const ResultsWorkspace: React.FC<ResultsWorkspaceProps> = ({
   };
 
   const downloadTex = () => {
-    triggerDownload(new Blob([latexSource], { type: 'application/x-tex;charset=utf-8' }), `${baseFileName}.tex`);
+    triggerDownload(
+      new Blob([latexSource], { type: 'application/x-tex;charset=utf-8' }),
+      `${baseFileName}.tex`
+    );
   };
 
   const downloadMd = () => {
-    triggerDownload(new Blob([markdownSource], { type: 'text/markdown;charset=utf-8' }), `${baseFileName}.md`);
+    triggerDownload(
+      new Blob([markdownSource], { type: 'text/markdown;charset=utf-8' }),
+      `${baseFileName}.md`
+    );
   };
 
   const downloadHtml = () => {
     const html = generateStandaloneHtml(tailored);
-    triggerDownload(new Blob([html], { type: 'text/html;charset=utf-8' }), `${baseFileName}.html`);
+    triggerDownload(
+      new Blob([html], { type: 'text/html;charset=utf-8' }),
+      `${baseFileName}.html`
+    );
   };
 
   const downloadDocx = async () => {
@@ -110,19 +119,21 @@ export const ResultsWorkspace: React.FC<ResultsWorkspaceProps> = ({
 
   return (
     <div className="space-y-3">
-      {/* Score & Grounding Header */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-3">
+      {/* Score & Export Stationery Header */}
+      <div className="paper-card rounded-2xl p-3.5">
         <div className="flex items-center justify-between gap-2">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-lg font-extrabold text-emerald-400">
+              <span className="font-editorial text-xl font-extrabold text-[#235F42]">
                 {tailored.ats.overallScore}%
               </span>
-              <span className="text-xs font-semibold text-slate-200">ATS Match</span>
+              <span className="text-xs font-semibold text-[#2B2623]">ATS Match</span>
               {delta !== 0 && (
                 <span
-                  className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
-                    delta > 0 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-300'
+                  className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
+                    delta > 0
+                      ? 'border-[#BCE0CA] bg-[#E6F4EC] text-[#225E40]'
+                      : 'border-[#E6DDD0] bg-[#FAF6EE] text-[#6B625A]'
                   }`}
                 >
                   {delta > 0 ? `+${delta}%` : `${delta}%`} vs base
@@ -131,14 +142,17 @@ export const ResultsWorkspace: React.FC<ResultsWorkspaceProps> = ({
             </div>
             <div className="mt-0.5 flex items-center gap-1.5 text-[11px]">
               {tailored.grounding.confidence === 'high' ? (
-                <span className="inline-flex items-center gap-1 text-emerald-400">
+                <span className="inline-flex items-center gap-1 font-medium text-[#2A6F4D]">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   Fact-grounded in your context
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 text-amber-300">
+                <span className="inline-flex items-center gap-1 font-medium text-[#8C6414]">
                   <ShieldAlert className="h-3.5 w-3.5" />
-                  Review {tailored.grounding.newTermsIntroduced.length + tailored.grounding.unverifiedClaims.length} note(s)
+                  Review{' '}
+                  {tailored.grounding.newTermsIntroduced.length +
+                    tailored.grounding.unverifiedClaims.length}{' '}
+                  note(s)
                 </span>
               )}
             </div>
@@ -146,19 +160,19 @@ export const ResultsWorkspace: React.FC<ResultsWorkspaceProps> = ({
 
           <button
             onClick={() => onOpenStudio(false)}
-            className="flex items-center gap-1 rounded-lg border border-indigo-500/40 bg-indigo-500/15 px-2.5 py-1.5 text-xs font-medium text-indigo-200 hover:bg-indigo-500/25"
+            className="flex items-center gap-1 rounded-xl border border-[#D4CCF3] bg-[#EFECFC] px-2.5 py-1.5 text-xs font-semibold text-[#463D94] hover:bg-[#E5E0FA]"
           >
             <Maximize2 className="h-3.5 w-3.5" />
             Studio
           </button>
         </div>
 
-        {/* Instant Export Bar */}
-        <div className="mt-2.5 grid grid-cols-5 gap-1.5">
+        {/* Pastel Stationery Export Bar */}
+        <div className="mt-3 grid grid-cols-5 gap-1.5">
           <button
             onClick={() => onOpenStudio(true)}
             title="Open Print-Ready PDF Export"
-            className="flex flex-col items-center justify-center rounded-lg bg-emerald-600 px-1.5 py-1.5 text-[10.5px] font-semibold text-white hover:bg-emerald-500"
+            className="flex flex-col items-center justify-center rounded-xl bg-[#3D8B66] px-1.5 py-1.5 text-[10.5px] font-semibold text-white shadow-xs hover:bg-[#337857]"
           >
             <Printer className="h-3.5 w-3.5 mb-0.5" />
             PDF
@@ -166,40 +180,40 @@ export const ResultsWorkspace: React.FC<ResultsWorkspaceProps> = ({
           <button
             onClick={downloadTex}
             title="Download LaTeX (.tex)"
-            className="flex flex-col items-center justify-center rounded-lg border border-slate-700 bg-slate-800 px-1.5 py-1.5 text-[10.5px] font-semibold text-slate-100 hover:bg-slate-700"
+            className="flex flex-col items-center justify-center rounded-xl border border-[#D4CCF3] bg-[#F4F1FD] px-1.5 py-1.5 text-[10.5px] font-semibold text-[#463D94] hover:bg-[#EAE4FB]"
           >
-            <FileCode2 className="h-3.5 w-3.5 mb-0.5 text-indigo-400" />
+            <FileCode2 className="h-3.5 w-3.5 mb-0.5" />
             .TEX
           </button>
           <button
             onClick={downloadDocx}
             title="Download Word (.docx)"
-            className="flex flex-col items-center justify-center rounded-lg border border-slate-700 bg-slate-800 px-1.5 py-1.5 text-[10.5px] font-semibold text-slate-100 hover:bg-slate-700"
+            className="flex flex-col items-center justify-center rounded-xl border border-[#C3DCF0] bg-[#ECF5FC] px-1.5 py-1.5 text-[10.5px] font-semibold text-[#285E88] hover:bg-[#E0EFFA]"
           >
-            <Download className="h-3.5 w-3.5 mb-0.5 text-sky-400" />
+            <Download className="h-3.5 w-3.5 mb-0.5" />
             .DOCX
           </button>
           <button
             onClick={downloadMd}
             title="Download Markdown (.md)"
-            className="flex flex-col items-center justify-center rounded-lg border border-slate-700 bg-slate-800 px-1.5 py-1.5 text-[10.5px] font-semibold text-slate-100 hover:bg-slate-700"
+            className="flex flex-col items-center justify-center rounded-xl border border-[#EDE0A8] bg-[#FCF6DF] px-1.5 py-1.5 text-[10.5px] font-semibold text-[#7A5912] hover:bg-[#F9EFCC]"
           >
-            <FileText className="h-3.5 w-3.5 mb-0.5 text-amber-400" />
+            <FileText className="h-3.5 w-3.5 mb-0.5" />
             .MD
           </button>
           <button
             onClick={downloadHtml}
             title="Download Standalone HTML"
-            className="flex flex-col items-center justify-center rounded-lg border border-slate-700 bg-slate-800 px-1.5 py-1.5 text-[10.5px] font-semibold text-slate-100 hover:bg-slate-700"
+            className="flex flex-col items-center justify-center rounded-xl border border-[#F3D2BE] bg-[#FCEFE7] px-1.5 py-1.5 text-[10.5px] font-semibold text-[#8E4322] hover:bg-[#FAE4D7]"
           >
-            <Download className="h-3.5 w-3.5 mb-0.5 text-emerald-400" />
+            <Download className="h-3.5 w-3.5 mb-0.5" />
             .HTML
           </button>
         </div>
       </div>
 
       {/* Workspace Tabs */}
-      <div className="grid grid-cols-4 gap-1 rounded-xl bg-slate-900 p-1 border border-slate-800">
+      <div className="grid grid-cols-4 gap-1 rounded-xl border border-[#E4DAC9] bg-[#F0E9DD] p-1">
         {[
           { id: 'visual', label: 'Preview' },
           { id: 'latex', label: 'LaTeX' },
@@ -209,10 +223,10 @@ export const ResultsWorkspace: React.FC<ResultsWorkspaceProps> = ({
           <button
             key={tab.id}
             onClick={() => setViewTab(tab.id as typeof viewTab)}
-            className={`rounded-lg py-1.5 text-[11px] font-medium transition ${
+            className={`rounded-lg py-1.5 text-[11px] font-semibold transition ${
               viewTab === tab.id
-                ? 'bg-indigo-600 text-white shadow'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-white text-[#463D94] shadow-xs'
+                : 'text-[#6B625A] hover:text-[#2B2623]'
             }`}
           >
             {tab.label}
@@ -222,26 +236,30 @@ export const ResultsWorkspace: React.FC<ResultsWorkspaceProps> = ({
 
       {/* Tab Content */}
       {viewTab === 'visual' && (
-        <div className="rounded-xl border border-slate-800 bg-slate-950 p-2.5 overflow-x-auto flex justify-center">
+        <div className="rounded-2xl border border-[#E2D8C8] bg-[#EFE8DC] p-3 overflow-x-auto flex justify-center">
           <ResumePreview resume={tailored} scale={0.42} />
         </div>
       )}
 
       {viewTab === 'latex' && (
-        <div className="space-y-2">
+        <div className="paper-card rounded-2xl p-3 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-1.5">
-            <span className="text-[11px] text-slate-400">Compilable LaTeX Source</span>
+            <span className="text-[11px] font-medium text-[#6B625A]">Compilable LaTeX Source</span>
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => copyText(latexSource, 'tex')}
-                className="flex items-center gap-1 rounded-md border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-medium text-slate-200 hover:bg-slate-700"
+                className="flex items-center gap-1 rounded-lg border border-[#E2D8C8] bg-[#FAF6EE] px-2 py-1 text-[11px] font-medium text-[#3D352E] hover:bg-[#F2ECE0]"
               >
-                {copiedId === 'tex' ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+                {copiedId === 'tex' ? (
+                  <Check className="h-3 w-3 text-[#2A6F4D]" />
+                ) : (
+                  <Copy className="h-3 w-3 text-[#5B51A8]" />
+                )}
                 {copiedId === 'tex' ? 'Copied' : 'Copy .tex'}
               </button>
               <button
                 onClick={downloadTex}
-                className="flex items-center gap-1 rounded-md border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-medium text-slate-200 hover:bg-slate-700"
+                className="flex items-center gap-1 rounded-lg border border-[#E2D8C8] bg-[#FAF6EE] px-2 py-1 text-[11px] font-medium text-[#3D352E] hover:bg-[#F2ECE0]"
               >
                 <Download className="h-3 w-3" />
                 Save
@@ -257,7 +275,7 @@ export const ResultsWorkspace: React.FC<ResultsWorkspaceProps> = ({
                 <input type="hidden" name="snip_name" value={`${baseFileName}.tex`} />
                 <button
                   type="submit"
-                  className="flex items-center gap-1 rounded-md bg-emerald-600 px-2 py-1 text-[11px] font-medium text-white hover:bg-emerald-500"
+                  className="flex items-center gap-1 rounded-lg bg-[#3D8B66] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#337857]"
                 >
                   <ExternalLink className="h-3 w-3" />
                   Overleaf
@@ -266,7 +284,7 @@ export const ResultsWorkspace: React.FC<ResultsWorkspaceProps> = ({
             </div>
           </div>
 
-          <pre className="max-h-96 overflow-auto rounded-xl border border-slate-800 bg-slate-950 p-2.5 font-mono text-[10.5px] leading-relaxed text-emerald-200">
+          <pre className="max-h-96 overflow-auto rounded-xl border border-[#E2D8C8] bg-[#FCF9F3] p-3 font-mono text-[10.5px] leading-relaxed text-[#254E3A]">
             {latexSource}
           </pre>
         </div>
@@ -274,8 +292,8 @@ export const ResultsWorkspace: React.FC<ResultsWorkspaceProps> = ({
 
       {viewTab === 'edit' && (
         <div className="space-y-2.5">
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-2.5 space-y-1.5">
-            <label className="block text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">
+          <div className="paper-card rounded-2xl p-3 space-y-2">
+            <label className="block text-[10px] font-bold uppercase tracking-wider text-[#8A7F75]">
               Headline &amp; Summary
             </label>
             <input
@@ -287,28 +305,26 @@ export const ResultsWorkspace: React.FC<ResultsWorkspaceProps> = ({
                   contact: { ...tailored.contact, headline: e.target.value },
                 })
               }
-              className="w-full rounded-lg border border-slate-800 bg-slate-950 px-2 py-1 text-xs text-slate-100"
+              className="w-full rounded-xl border border-[#E2D8C8] bg-[#FCF9F3] px-2.5 py-1.5 text-xs text-[#2B2623] focus:border-[#7B6FD0] focus:bg-white focus:outline-none"
             />
             <textarea
               rows={3}
               value={tailored.summary}
               onChange={(e) => recomputeAndSave({ ...tailored, summary: e.target.value })}
-              className="w-full rounded-lg border border-slate-800 bg-slate-950 p-2 text-xs text-slate-200"
+              className="w-full rounded-xl border border-[#E2D8C8] bg-[#FCF9F3] p-2.5 text-xs text-[#2B2623] focus:border-[#7B6FD0] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div className="space-y-2">
-            <div className="text-[11px] font-semibold text-slate-300">Experience Selection</div>
+            <div className="text-[11px] font-semibold text-[#524942]">Experience Selection</div>
             {tailored.experiences.map((exp, idx) => (
-              <div
-                key={exp.id}
-                className="rounded-xl border border-slate-800 bg-slate-900/60 p-2.5 space-y-1.5"
-              >
+              <div key={exp.id} className="paper-card rounded-2xl p-3 space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <label className="flex items-center gap-2 text-xs font-semibold text-slate-100 cursor-pointer">
+                  <label className="flex items-center gap-2 text-xs font-semibold text-[#2B2623] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={exp.included}
+                      className="accent-[#5B51A8]"
                       onChange={(e) => {
                         const exps = [...tailored.experiences];
                         exps[idx] = { ...exp, included: e.target.checked };
@@ -317,7 +333,9 @@ export const ResultsWorkspace: React.FC<ResultsWorkspaceProps> = ({
                     />
                     {exp.role} — {exp.company}
                   </label>
-                  <span className="text-[10px] text-slate-400">Score {exp.relevanceScore}</span>
+                  <span className="rounded-full bg-[#EFECFC] px-2 py-0.5 text-[10px] font-semibold text-[#463D94]">
+                    Score {exp.relevanceScore}
+                  </span>
                 </div>
                 {exp.included && (
                   <textarea
@@ -331,7 +349,7 @@ export const ResultsWorkspace: React.FC<ResultsWorkspaceProps> = ({
                       };
                       recomputeAndSave({ ...tailored, experiences: exps });
                     }}
-                    className="w-full rounded-lg border border-slate-800 bg-slate-950 p-2 text-[11px] text-slate-200 leading-relaxed"
+                    className="w-full rounded-xl border border-[#E2D8C8] bg-[#FCF9F3] p-2.5 text-[11px] text-[#2B2623] leading-relaxed focus:border-[#7B6FD0] focus:bg-white focus:outline-none"
                   />
                 )}
               </div>
@@ -340,16 +358,17 @@ export const ResultsWorkspace: React.FC<ResultsWorkspaceProps> = ({
 
           {tailored.projects.length > 0 && (
             <div className="space-y-2">
-              <div className="text-[11px] font-semibold text-slate-300">Projects Selection</div>
+              <div className="text-[11px] font-semibold text-[#524942]">Projects Selection</div>
               {tailored.projects.map((proj, idx) => (
                 <div
                   key={proj.id}
-                  className="rounded-xl border border-slate-800 bg-slate-900/60 p-2.5 flex items-center justify-between"
+                  className="paper-card rounded-2xl p-2.5 flex items-center justify-between"
                 >
-                  <label className="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+                  <label className="flex items-center gap-2 text-xs text-[#2B2623] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={proj.included}
+                      className="accent-[#5B51A8]"
                       onChange={(e) => {
                         const projs = [...tailored.projects];
                         projs[idx] = { ...proj, included: e.target.checked };
@@ -361,7 +380,9 @@ export const ResultsWorkspace: React.FC<ResultsWorkspaceProps> = ({
                       {proj.subtitle ? ` — ${proj.subtitle}` : ''}
                     </span>
                   </label>
-                  <span className="text-[10px] text-slate-400">Score {proj.relevanceScore}</span>
+                  <span className="rounded-full bg-[#E6F4EC] px-2 py-0.5 text-[10px] font-semibold text-[#225E40]">
+                    Score {proj.relevanceScore}
+                  </span>
                 </div>
               ))}
             </div>
@@ -372,16 +393,16 @@ export const ResultsWorkspace: React.FC<ResultsWorkspaceProps> = ({
       {viewTab === 'ats' && (
         <div className="space-y-2.5 text-xs">
           {/* Matched & Missing Keywords */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3 space-y-2">
+          <div className="paper-card rounded-2xl p-3.5 space-y-2.5">
             <div>
-              <div className="text-[10.5px] font-semibold uppercase tracking-wider text-emerald-400">
+              <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#225E40]">
                 Matched Keywords ({tailored.ats.matchedKeywords.length})
               </div>
-              <div className="mt-1 flex flex-wrap gap-1">
+              <div className="mt-1.5 flex flex-wrap gap-1">
                 {tailored.ats.matchedKeywords.map((kw) => (
                   <span
                     key={kw}
-                    className="rounded bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 text-[10.5px] text-emerald-300"
+                    className="rounded-lg border border-[#BCE0CA] bg-[#E6F4EC] px-2 py-0.5 text-[10.5px] font-medium text-[#225E40]"
                   >
                     ✓ {kw}
                   </span>
@@ -391,14 +412,14 @@ export const ResultsWorkspace: React.FC<ResultsWorkspaceProps> = ({
 
             {tailored.ats.missingKeywords.length > 0 && (
               <div>
-                <div className="text-[10.5px] font-semibold uppercase tracking-wider text-amber-400">
+                <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#8C6414]">
                   Gap / Missing Keywords ({tailored.ats.missingKeywords.length})
                 </div>
-                <div className="mt-1 flex flex-wrap gap-1">
+                <div className="mt-1.5 flex flex-wrap gap-1">
                   {tailored.ats.missingKeywords.slice(0, 12).map((kw) => (
                     <span
                       key={kw}
-                      className="rounded bg-amber-500/10 border border-amber-500/25 px-1.5 py-0.5 text-[10.5px] text-amber-200"
+                      className="rounded-lg border border-[#EDE0A8] bg-[#FCF5DA] px-2 py-0.5 text-[10.5px] text-[#7A5912]"
                     >
                       {kw}
                     </span>
@@ -409,30 +430,30 @@ export const ResultsWorkspace: React.FC<ResultsWorkspaceProps> = ({
           </div>
 
           {/* Grounding Check */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3 space-y-1">
-            <div className="flex items-center gap-1.5 font-semibold text-slate-100">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+          <div className="paper-card rounded-2xl p-3.5 space-y-1.5">
+            <div className="flex items-center gap-1.5 font-semibold text-[#2B2623]">
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#3D8B66]" />
               Truth &amp; Grounding Audit
             </div>
             {tailored.grounding.notes.map((n, i) => (
-              <p key={i} className="text-[11px] text-slate-300">
+              <p key={i} className="text-[11px] text-[#524942]">
                 {n}
               </p>
             ))}
             {tailored.grounding.unverifiedClaims.map((c, i) => (
-              <p key={i} className="text-[11px] text-rose-300">
+              <p key={i} className="text-[11px] text-[#9C3333]">
                 ⚠ {c}
               </p>
             ))}
           </div>
 
           {/* Tailoring Rationale */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3 space-y-1">
-            <div className="flex items-center gap-1.5 font-semibold text-slate-100">
-              <Sparkles className="h-3.5 w-3.5 text-indigo-400" />
+          <div className="paper-card rounded-2xl p-3.5 space-y-1.5">
+            <div className="flex items-center gap-1.5 font-semibold text-[#2B2623]">
+              <Sparkles className="h-3.5 w-3.5 text-[#5B51A8]" />
               Why These Choices Were Made
             </div>
-            <ul className="list-disc pl-4 space-y-1 text-[11px] text-slate-300">
+            <ul className="list-disc pl-4 space-y-1 text-[11px] text-[#524942]">
               {tailored.tailoringRationale.map((r, i) => (
                 <li key={i}>{r}</li>
               ))}
@@ -441,18 +462,22 @@ export const ResultsWorkspace: React.FC<ResultsWorkspaceProps> = ({
 
           {/* Recruiter Pitch */}
           {tailored.recruiterPitch && (
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3 space-y-1.5">
+            <div className="rounded-2xl border border-[#D8D1F5] bg-[#F4F1FD] p-3.5 space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-slate-100">Quick Recruiter / Cover Note</span>
+                <span className="font-semibold text-[#463D94]">Quick Recruiter / Cover Note</span>
                 <button
                   onClick={() => copyText(tailored.recruiterPitch, 'pitch')}
-                  className="flex items-center gap-1 text-[11px] text-indigo-300 hover:text-indigo-200"
+                  className="flex items-center gap-1 rounded-lg bg-white border border-[#D4CCF3] px-2 py-0.5 text-[11px] font-medium text-[#463D94] hover:bg-[#FAF8FF]"
                 >
-                  {copiedId === 'pitch' ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+                  {copiedId === 'pitch' ? (
+                    <Check className="h-3 w-3 text-[#2A6F4D]" />
+                  ) : (
+                    <Copy className="h-3 w-3" />
+                  )}
                   {copiedId === 'pitch' ? 'Copied' : 'Copy'}
                 </button>
               </div>
-              <p className="text-[11px] text-slate-300 leading-relaxed">{tailored.recruiterPitch}</p>
+              <p className="text-[11px] text-[#3D352E] leading-relaxed">{tailored.recruiterPitch}</p>
             </div>
           )}
         </div>

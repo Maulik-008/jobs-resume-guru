@@ -1,11 +1,11 @@
 import React from 'react';
 import {
+  AlertTriangle,
   Cpu,
   LayoutTemplate,
   Settings,
   Sparkles,
   Wand2,
-  AlertTriangle,
 } from 'lucide-react';
 import type {
   AISettings,
@@ -69,41 +69,41 @@ export const TailorStudio: React.FC<TailorStudioProps> = ({
     <div className="space-y-3">
       {/* Target Job Pill */}
       {job ? (
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2 flex items-center justify-between gap-2">
+        <div className="rounded-2xl border border-[#D8D1F5] bg-[#F4F1FD] px-3.5 py-2.5 flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <div className="text-[10px] uppercase tracking-wider text-indigo-400 font-semibold">
+            <div className="text-[10px] uppercase tracking-wider text-[#5B51A8] font-bold">
               Tailoring For
             </div>
-            <div className="text-xs font-semibold text-white truncate">
-              {job.title} — <span className="text-slate-300 font-normal">{job.company}</span>
+            <div className="text-xs font-semibold text-[#2B2623] truncate">
+              {job.title} — <span className="text-[#6B625A] font-normal">{job.company}</span>
             </div>
           </div>
           <button
             onClick={onNeedJob}
-            className="text-[11px] text-slate-400 hover:text-white underline shrink-0"
+            className="text-[11px] font-medium text-[#5B51A8] hover:text-[#3E3582] underline shrink-0"
           >
             Change
           </button>
         </div>
       ) : (
-        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-xs text-amber-200">
+        <div className="rounded-2xl border border-[#EDE0A8] bg-[#FCF5DA] p-3 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-xs font-medium text-[#7A5912]">
             <AlertTriangle className="h-4 w-4 shrink-0" />
             <span>Scan or paste a job posting first.</span>
           </div>
           <button
             onClick={onNeedJob}
-            className="rounded-lg bg-amber-500/20 px-2.5 py-1 text-xs font-medium text-amber-200 hover:bg-amber-500/30"
+            className="rounded-xl bg-white border border-[#E5D494] px-2.5 py-1 text-xs font-semibold text-[#7A5912] hover:bg-[#FAF1CE]"
           >
             Go to Job →
           </button>
         </div>
       )}
 
-      {/* Engine Status */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
-          <div className="rounded-lg bg-indigo-500/15 p-1.5 text-indigo-400">
+      {/* Engine Status Card */}
+      <div className="paper-card rounded-2xl p-3 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="rounded-xl border border-[#D8D1F5] bg-[#EFECFC] p-2 text-[#5B51A8]">
             {aiSettings.provider === 'local' ? (
               <Cpu className="h-4 w-4" />
             ) : (
@@ -111,12 +111,12 @@ export const TailorStudio: React.FC<TailorStudioProps> = ({
             )}
           </div>
           <div className="min-w-0">
-            <div className="text-xs font-semibold text-slate-100">
+            <div className="text-xs font-semibold text-[#2B2623]">
               {aiSettings.provider === 'local'
                 ? 'Instant Local ATS Engine'
                 : `AI Mode: ${aiSettings.provider.toUpperCase()} (${aiSettings.model})`}
             </div>
-            <div className="text-[10.5px] text-slate-400 truncate">
+            <div className="text-[10.5px] text-[#6B625A] truncate">
               {aiSettings.provider === 'local'
                 ? 'Zero API key needed — ranks bullets, skills & projects locally'
                 : aiSettings.apiKey || aiSettings.provider === 'custom'
@@ -127,17 +127,17 @@ export const TailorStudio: React.FC<TailorStudioProps> = ({
         </div>
         <button
           onClick={onOpenSettings}
-          className="shrink-0 flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-medium text-slate-200 hover:bg-slate-700"
+          className="shrink-0 flex items-center gap-1 rounded-xl border border-[#E2D8C8] bg-[#FAF6EE] px-2.5 py-1.5 text-[11px] font-semibold text-[#3D352E] hover:bg-[#F2ECE0]"
         >
-          <Settings className="h-3 w-3" />
+          <Settings className="h-3 w-3 text-[#5B51A8]" />
           Engine
         </button>
       </div>
 
       {/* Template Picker */}
       <div className="space-y-1.5">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-300">
-          <LayoutTemplate className="h-3.5 w-3.5 text-indigo-400" />
+        <div className="flex items-center gap-1.5 text-xs font-semibold text-[#3D352E]">
+          <LayoutTemplate className="h-3.5 w-3.5 text-[#5B51A8]" />
           Resume Format &amp; LaTeX Template
         </div>
         <div className="grid grid-cols-1 gap-1.5">
@@ -149,21 +149,27 @@ export const TailorStudio: React.FC<TailorStudioProps> = ({
                 key={tpl.id}
                 disabled={disabled}
                 onClick={() => onChangeOptions({ template: tpl.id })}
-                className={`text-left rounded-xl border p-2.5 transition ${
+                className={`text-left rounded-2xl border p-2.5 transition ${
                   selected
-                    ? 'border-indigo-500 bg-indigo-500/15'
-                    : 'border-slate-800 bg-slate-900/60 hover:border-slate-700'
-                } ${disabled ? 'opacity-45 cursor-not-allowed' : ''}`}
+                    ? 'border-[#7B6FD0] bg-[#F4F1FD] ring-1 ring-[#D4CCF3]'
+                    : 'border-[#E6DDD0] bg-white hover:border-[#D4C7B4] hover:bg-[#FCF9F3]'
+                } ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-slate-100">{tpl.label}</span>
+                  <span
+                    className={`text-xs font-semibold ${
+                      selected ? 'text-[#463D94]' : 'text-[#2B2623]'
+                    }`}
+                  >
+                    {tpl.label}
+                  </span>
                   {tpl.id === 'preserve-latex' && (
-                    <span className="text-[10px] rounded bg-slate-800 px-1.5 py-0.5 text-slate-400">
+                    <span className="text-[10px] rounded-full border border-[#E2D8C8] bg-[#FAF6EE] px-2 py-0.5 text-[#6B625A]">
                       {hasLatexPreamble ? '.tex Ready' : 'Upload .tex first'}
                     </span>
                   )}
                 </div>
-                <p className="mt-0.5 text-[11px] text-slate-400">{tpl.desc}</p>
+                <p className="mt-0.5 text-[11px] text-[#6B625A]">{tpl.desc}</p>
               </button>
             );
           })}
@@ -172,8 +178,8 @@ export const TailorStudio: React.FC<TailorStudioProps> = ({
 
       {/* Tailoring Depth & Page Budget */}
       <div className="grid grid-cols-2 gap-2">
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-2.5">
-          <label className="block text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">
+        <div className="paper-card rounded-2xl p-2.5">
+          <label className="block text-[10px] font-bold uppercase tracking-wider text-[#8A7F75]">
             Tailoring Depth
           </label>
           <select
@@ -181,7 +187,7 @@ export const TailorStudio: React.FC<TailorStudioProps> = ({
             onChange={(e) =>
               onChangeOptions({ depth: e.target.value as TailoringOptions['depth'] })
             }
-            className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-xs text-slate-100 focus:border-indigo-500 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-[#E2D8C8] bg-[#FCF9F3] px-2 py-1.5 text-xs text-[#2B2623] focus:border-[#7B6FD0] focus:outline-none"
           >
             <option value="conservative">Conservative (Minimal edits)</option>
             <option value="balanced">Balanced (Recommended)</option>
@@ -189,8 +195,8 @@ export const TailorStudio: React.FC<TailorStudioProps> = ({
           </select>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-2.5">
-          <label className="block text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">
+        <div className="paper-card rounded-2xl p-2.5">
+          <label className="block text-[10px] font-bold uppercase tracking-wider text-[#8A7F75]">
             Page Density
           </label>
           <select
@@ -198,7 +204,7 @@ export const TailorStudio: React.FC<TailorStudioProps> = ({
             onChange={(e) =>
               onChangeOptions({ pageBudget: e.target.value as TailoringOptions['pageBudget'] })
             }
-            className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-xs text-slate-100 focus:border-indigo-500 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-[#E2D8C8] bg-[#FCF9F3] px-2 py-1.5 text-xs text-[#2B2623] focus:border-[#7B6FD0] focus:outline-none"
           >
             <option value="one-page">1 Page (Tight ATS)</option>
             <option value="one-to-two">1–2 Pages (Standard)</option>
@@ -208,30 +214,30 @@ export const TailorStudio: React.FC<TailorStudioProps> = ({
       </div>
 
       {/* Section Toggles */}
-      <div className="flex items-center gap-4 rounded-xl border border-slate-800 bg-slate-900/60 px-3 py-2 text-xs">
-        <label className="flex items-center gap-2 cursor-pointer text-slate-200">
+      <div className="paper-card flex items-center gap-4 rounded-2xl px-3.5 py-2.5 text-xs">
+        <label className="flex items-center gap-2 cursor-pointer font-medium text-[#3D352E]">
           <input
             type="checkbox"
             checked={options.includeSummary}
             onChange={(e) => onChangeOptions({ includeSummary: e.target.checked })}
-            className="rounded border-slate-600 bg-slate-950 text-indigo-500"
+            className="rounded border-[#D4C7B4] accent-[#5B51A8]"
           />
           Tailored Summary
         </label>
-        <label className="flex items-center gap-2 cursor-pointer text-slate-200">
+        <label className="flex items-center gap-2 cursor-pointer font-medium text-[#3D352E]">
           <input
             type="checkbox"
             checked={options.includeProjects}
             onChange={(e) => onChangeOptions({ includeProjects: e.target.checked })}
-            className="rounded border-slate-600 bg-slate-950 text-indigo-500"
+            className="rounded border-[#D4C7B4] accent-[#5B51A8]"
           />
           Top Projects
         </label>
       </div>
 
       {/* Custom Instructions */}
-      <div>
-        <label className="block text-[11px] font-medium text-slate-300 mb-1">
+      <div className="paper-card rounded-2xl p-3">
+        <label className="block text-[11px] font-semibold text-[#524942] mb-1.5">
           Optional Custom Instructions for this Job
         </label>
         <textarea
@@ -239,12 +245,12 @@ export const TailorStudio: React.FC<TailorStudioProps> = ({
           onChange={(e) => onChangeOptions({ customInstructions: e.target.value })}
           rows={2}
           placeholder="e.g., Emphasize distributed caching, open-source work, and metrics; keep summary to 2 lines."
-          className="w-full rounded-xl border border-slate-800 bg-slate-950 p-2.5 text-xs text-slate-200 placeholder-slate-600 focus:border-indigo-500 focus:outline-none"
+          className="w-full rounded-xl border border-[#E2D8C8] bg-[#FCF9F3] p-2.5 text-xs text-[#2B2623] placeholder-[#A89E94] focus:border-[#7B6FD0] focus:bg-white focus:outline-none"
         />
       </div>
 
       {error && (
-        <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-2.5 text-xs text-rose-300">
+        <div className="rounded-xl border border-[#F2BDBD] bg-[#FDEBEB] p-2.5 text-xs text-[#9C3333]">
           {error}
         </div>
       )}
@@ -252,7 +258,7 @@ export const TailorStudio: React.FC<TailorStudioProps> = ({
       <button
         onClick={onGenerate}
         disabled={!job || generating}
-        className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 hover:from-indigo-500 hover:to-emerald-500 disabled:opacity-50 transition"
+        className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#5B51A8] to-[#3D8B66] py-2.5 text-sm font-semibold text-white shadow-sm hover:from-[#4C4394] hover:to-[#337857] disabled:opacity-50 transition"
       >
         <Wand2 className={`h-4 w-4 ${generating ? 'animate-spin' : ''}`} />
         {generating ? 'Designing Tailored Resume...' : 'Generate Tailored Resume'}
